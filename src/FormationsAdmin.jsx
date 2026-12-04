@@ -3,6 +3,7 @@ import {
   changerActifFormation, creerFormation, getFormationsAdmin, modifierFormation,
 } from "./api";
 import { periode, prix } from "./format";
+import Logo from "./Logo";
 
 const EMPTY = {
   titre: "", description: "", details: "", dateDebut: "", dateFin: "",
@@ -103,7 +104,10 @@ export default function FormationsAdmin() {
   return (
     <main className="card wide">
       <header className="bar">
-        <h1>Formations</h1>
+        <div className="brand">
+          <Logo className="logo small" />
+          <h1>Formations</h1>
+        </div>
         <div>
           <a className="btn ghost" href="/admin">← Inscriptions</a>{" "}
           <button onClick={openNew}>Nouvelle formation</button>

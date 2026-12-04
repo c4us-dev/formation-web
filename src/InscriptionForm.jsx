@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getFormations, inscrire } from "./api";
 import { PROFILS } from "./constants";
 import { periode, prix } from "./format";
+import Logo from "./Logo";
 
 const EMPTY = {
   nom: "", prenom: "", email: "", telephone: "",
@@ -46,15 +47,17 @@ export default function InscriptionForm() {
   if (done) {
     return (
       <main className="card">
+        <Logo />
         <h1>Merci pour votre inscription !</h1>
         <p>Un email de confirmation vous a été envoyé (pensez à vérifier vos spams).
-           Les dates et le lieu vous seront communiqués prochainement.</p>
+           Les informations non encore définies vous seront communiquées par email.</p>
       </main>
     );
   }
 
   return (
     <main className="card">
+      <Logo />
       <h1>Formation CommCare</h1>
       <p className="muted">Renforcez vos compétences en collecte de données. Inscription aux étapes de votre choix.</p>
 

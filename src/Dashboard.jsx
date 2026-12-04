@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { envoyerEmail, getInscriptions, supprimerInscriptions } from "./api";
 import { PROFILS } from "./constants";
+import Logo from "./Logo";
 
 export default function Dashboard() {
   const [token, setToken] = useState(sessionStorage.getItem("adminToken") || "");
@@ -161,6 +162,7 @@ export default function Dashboard() {
   if (!rows) {
     return (
       <main className="card narrow">
+        <Logo />
         <h1>Administration</h1>
         <form onSubmit={(e) => { e.preventDefault(); load(input.trim()); }}>
           <label>Jeton d'accès
@@ -178,10 +180,12 @@ export default function Dashboard() {
   return (
     <main className="card wide">
       <header className="bar">
-        <h1>Inscriptions</h1>
+        <div className="brand">
+          <Logo className="logo small" />
+          <h1>Inscriptions</h1>
+        </div>
         <div>
-
-                  <a className="btn" href="/admin/formations">Formations</a>{" "}
+          <a className="btn" href="/admin/formations">Formations</a>{" "}
           <button onClick={() => load(token)}>Actualiser</button>{" "}
           <button onClick={exportCsv}>
             {selected.size > 0 ? `Exporter la sélection (${selected.size})` : "Exporter CSV"}
