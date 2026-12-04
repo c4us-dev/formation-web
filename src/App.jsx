@@ -1,6 +1,3 @@
-import InscriptionForm from "./InscriptionForm";
-import Dashboard from "./Dashboard";
-import FormationsAdmin from "./FormationsAdmin";
 import { usePath, Redirect } from "./saas/router";
 import { session } from "./saas/api";
 import PublicForm from "./saas/PublicForm";
@@ -8,11 +5,11 @@ import Brochure from "./saas/Brochure";
 import Connexion, { accueilPour } from "./saas/Connexion";
 import OrgApp from "./saas/OrgApp";
 import Plateforme from "./saas/Plateforme";
+import Accueil from "./saas/Accueil";
 
 export default function App() {
   const path = usePath();
 
-  // --- SaaS ---
   const b = path.match(/^\/f\/([^/]+)\/([^/]+)\/brochure\/?$/);
   if (b) return <Brochure org={decodeURIComponent(b[1])} slug={decodeURIComponent(b[2])} key={path} />;
   const f = path.match(/^\/f\/([^/]+)\/([^/]+)\/?$/);
@@ -24,9 +21,8 @@ export default function App() {
   }
   if (path === "/app" || path.startsWith("/app/")) return <OrgApp path={path} />;
   if (path.startsWith("/plateforme")) return <Plateforme path={path} />;
+  if (path === "/") return <Accueil />;
 
-  // --- Application historique C4US (formations CommCare) ---
-  if (path.startsWith("/admin/formations")) return <FormationsAdmin />;
-  if (path.startsWith("/admin")) return <Dashboard />;
-  return <InscriptionForm />;
+  // Anciennes adresses (formulaire CommCare, /admin) et liens inconnus : vers l'accueil
+  return <Redirect to={path.startsWith("/admin") ? "/app/connexion" : "/"} />;
 }

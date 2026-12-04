@@ -232,3 +232,9 @@ a.reseau, button.reseau { color:#fff; text-decoration:none; padding:.5rem .9rem;
   .brochure, .b-tete, .b-infos div, .b-pied { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 }
 .accroche-public { font-size:1.1rem; font-weight:600; margin:-.25rem 0 .75rem; }
+
+/* Page d'accueil */
+.atouts { list-style:none; padding:0; margin:1.5rem 0; display:grid; gap:.75rem; }
+.atouts li { display:flex; flex-direction:column; gap:.15rem; padding:.75rem 1rem; border:1px solid #e2e8f0; border-radius:10px; }
+.atouts span { color: var(--muted); font-size:.95rem; }
+.actions-accueil { display:flex; gap:.75rem; flex-wrap:wrap; }
